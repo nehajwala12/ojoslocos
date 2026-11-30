@@ -1,9 +1,18 @@
-# Ojos Locos: growing sales and EBITDA (CreditSwan, management edition 4.5)
+# Ojos Locos: growing sales and EBITDA (CreditSwan, management edition 4.6)
 
-DRAFT, built on Ojos's system data to FY2026 period 11 (closed monthly pack) and the weekly sales reports to 22 Nov 2026. Prepared 24 Nov 2026. This is the edition for Ojos Locos's management. It matches the Comvest 4.5 packet in layout and navigation, and the material kept for Comvest is left out.
+DRAFT, built on Ojos's system data to FY2026 period 11 (closed monthly pack) and the weekly sales reports to 22 Nov 2026. Prepared 30 Nov 2026. This is the edition for Ojos Locos's management. It matches the Comvest 4.5 packet in layout and navigation, and the material kept for Comvest is left out. The Comvest edition stays at 4.5; nothing in it changed.
 
 One file, `index.html`. Open it in a browser, or deploy the folder as a static site to a separate Vercel project; it carries its own password page (below). `vercel.json` and `robots.txt` set clean URLs and block indexing, and `.vercelignore` keeps this README off the site.
-What is new in 4.5 (24 Nov 2026)
+What is new in 4.6 (30 Nov 2026)
+- **The Texas comparison is out of this edition** (Comvest's review of 24 Nov). The comparison of Ojos Locos's Texas alcohol receipts with the state and with other chains stays in the Comvest edition only.
+  - **01 Overview, Market:** the two Texas exhibits (1.14 and 1.15; numbered 1.13 and 1.14 in 4.4) are replaced by the industry backdrop (a copy of Exhibit 3.04) and the guest survey (a copy of Exhibit 3.29), under the same two numbers. No other Overview exhibit moved, so the numbers in the 24 Nov extract still match this edition. The Position figure on Texas receipts is now the survey's net promoter score.
+  - **03 Market:** the Texas benchmark section, Simulator 3.A and Exhibits 3.01, 3.02, 3.03, 3.10 to 3.13 and 3.28 are deleted, page and chart data. The tab now opens on the guest. Competition keeps the competitive set (Exhibit 3.16) without Texas receipts. "A turnaround nearby" keeps RCI's reported figures only. Exhibit 3.14 no longer carries an Ojos Locos line. The other Section 03 exhibit numbers are unchanged, so the section has gaps in its numbering.
+  - **11 FAQ:** the question on the Texas market data is removed (23 questions). **10 Assumptions:** A-39 removed (51 rows); "Used in" updated for A-08, A-20, A-21 and A-49.
+- **Fixed, Overview Exhibit 1.11:** the chart still drew the run-rate store profit on the ledger as pulled ($9.7M and $12.3M). It now draws the closed-pack run-rate that its own text, Exhibit 6.34 and Exhibit 9.23 already gave: $18.2M on periods 7 to 9 and $14.8M on periods 9 to 11.
+- No saving, total or other figure changed. The dates in the page header and footer read 30 Nov 2026.
+- Build script and browser checks: `analysis/v46-mgmt-texas/scripts` (e1_build_mgmt_v46.py, qa46.py).
+
+What was new in 4.5 (24 Nov 2026)
 - **Period 11 closed.** The FY2026 P11 monthly pack and the weekly reports to 15 and 22 Nov are in. P11: sales $11.72M (-7.0%), store profit $1.41M (12.0% against 13.4% a year earlier and the 10.4% forecast), adjusted EBITDA $0.52M (against $0.88M); same-store sales -6.6%, transactions -4.3%.
 - **Run-rate windows, 24 Nov refresh.** The run-rate now uses periods 7 to 9 and 9 to 11 of 2026: periods 8 and 9 carried a hangover after the World Cup in period 7, and management takes P7-P9 as the better guide. P7-P9 +$6.85M, P9-P11 +$4.13M (P8-P10 +$0.85M kept as one mention). Base case with every saving $11.9M to $14.7M; FY2027 on the timing assumed $9.6M to $12.3M. Savings unchanged. Simulators restated; bridge (6.33) ends at P9-P11.
 - **Run-rate restated** with store profit for periods 8 to 11 from the closed packs: P8-P10 +$0.85M, P9-P11 +$4.13M a year (was -$1.25M and +$1.62M): the packs carry no extra insurance week and P11 closed above the ledger as pulled. Base case with every saving $8.7M to $11.9M; FY2027 on the timing assumed $6.3M to $9.6M. Savings unchanged. Simulators restated.
