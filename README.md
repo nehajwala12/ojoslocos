@@ -10,6 +10,7 @@ What is new in 4.6 (30 Nov 2026)
   - **11 FAQ:** the question on the Texas market data is removed (23 questions). **10 Assumptions:** A-39 removed (51 rows); "Used in" updated for A-08, A-20, A-21 and A-49.
 - **Fixed, Overview Exhibit 1.11:** the chart still drew the run-rate store profit on the ledger as pulled ($9.7M and $12.3M). It now draws the closed-pack run-rate that its own text, Exhibit 6.34 and Exhibit 9.23 already gave: $18.2M on periods 7 to 9 and $14.8M on periods 9 to 11.
 - No saving, total or other figure changed. The dates in the page header and footer read 30 Nov 2026.
+- **Password page:** unchanged and still required before anything loads (see Password below); the access cookie is new for 4.6, so earlier sign-ins no longer open it. Checked with `analysis/v46-mgmt-texas/scripts/test_gate.mjs` (16 checks).
 - Build script and browser checks: `analysis/v46-mgmt-texas/scripts` (e1_build_mgmt_v46.py, qa46.py).
 
 What was new in 4.5 (24 Nov 2026)
@@ -29,6 +30,8 @@ Password (management edition)
 - Before anything loads, the site shows a CreditSwan page with a single password box (no username). Password: **OjosLocos2026**. A correct password sets a cookie for 7 days, so the reader is not asked again on that browser. It is enforced on Vercel's servers by `middleware.js` (Vercel Routing Middleware), so the packet is never sent without it. `package.json` only marks the folder as an ES module; there is nothing to install.
 - Deploy the whole folder (Vercel CLI `vercel --prod` from inside it, or a Git import). Framework preset: Other. After deploying, open the link in a private window: the password page should appear.
 - To change the password, edit `PASSWORD` in `middleware.js` and redeploy.
+- New in 4.6: the access cookie was renewed, so every reader is asked for the password once on this edition, including anyone who opened 4.4 or 4.5 in the last 7 days. The password itself is unchanged.
+- The lock works on the deployed site only. `index.html` opened straight from this folder or from the zip does not ask for a password, so share the link, not the file.
 
 How to find things
 - **Start here.** Seven key sections are pinned at the top of the menu on every tab, and repeated as cards at the top of the Overview:
