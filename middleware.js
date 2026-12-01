@@ -1,4 +1,4 @@
-// Password gate for the management edition (Vercel Routing Middleware).
+// Password gate for the management presentation, edition 4.7 (Vercel Routing Middleware).
 // Shows a password-only page; the right password sets a cookie and opens the packet.
 // No matcher: it runs on every request, so the page and every other file need the password.
 // To change the password, edit PASSWORD and redeploy.
@@ -6,7 +6,7 @@
 
 const PASSWORD = 'OjosLocos2026';
 const COOKIE = 'ol_mgmt_access';
-const TOKEN = 'ol46m-' + '6df5a232e3fca17b9fcb4a43fdc0958c' + '-' + PASSWORD.length; // value stored in the cookie, never the password. New for edition 4.6, so cookies from earlier editions no longer open it
+const TOKEN = 'ol47m-' + '74fe262a61eca7b42859d023b7a5c2a6' + '-' + PASSWORD.length; // value stored in the cookie, never the password. New for edition 4.7, so cookies from earlier editions no longer open it
 const MAX_AGE = 60 * 60 * 24 * 7; // stay signed in for 7 days
 const LOGIN_PATH = '/__access';
 
@@ -39,12 +39,12 @@ button:hover{background:#163c38}
 </style></head><body>
 <form class="box" method="post" action="${LOGIN_PATH}" autocomplete="off">
 <div class="brand"><svg viewBox="7 12.6 26 23" fill="none" aria-hidden="true"><path d="M8 30c0-9 6-16 15-16 4 0 7 1 9 4-2-1-4-1-6 0 3 0 5 2 6 5-4-2-8-1-11 2-3 3-8 4-13 5z" fill="currentColor"/><circle cx="30.5" cy="15.5" r="1.4" fill="#A98543"/></svg>CreditSwan</div>
-<p class="k">Confidential · Management edition</p>
+<p class="k">Confidential · Presentation to management</p>
 <h1>Ojos Locos: growing sales and EBITDA</h1>
 <label for="pw">Password</label>
 <input id="pw" name="password" type="password" required autofocus>
 <input type="hidden" name="next" id="next" value="/">
-<button type="submit">Open the packet</button>
+<button type="submit">Open the presentation</button>
 ${error ? '<p class="err" role="alert">That password is not right. Please try again.</p>' : ''}
 <p class="foot">Draft · not for further distribution</p>
 </form>
