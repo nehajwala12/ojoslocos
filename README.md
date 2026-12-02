@@ -1,10 +1,30 @@
-# Ojos Locos: growing sales and EBITDA (CreditSwan, presentation to management, edition 4.10)
+# Ojos Locos: growing sales and EBITDA (CreditSwan, presentation to management, edition 4.11)
 
-DRAFT, built on Ojos's system data to FY2026 period 11 (closed monthly pack) and the weekly sales reports to 22 Nov 2026. Prepared 1 Dec 2026. This is the edition for Ojos Locos's management team. The Comvest edition stays at 4.5 and is not changed by this build.
+DRAFT, built on Ojos's system data to FY2026 period 11 (closed monthly pack) and the weekly sales reports to 22 Nov 2026. Prepared 1 Dec 2026; edition 4.11 on 2 Dec 2026. This is the edition for Ojos Locos's management team. The Comvest edition stays at 4.5 and is not changed by this build.
 
 One file, `index.html`. Open it in a browser, or deploy the folder as a static site to the management Vercel project; it carries its own password page (below). `vercel.json` and `robots.txt` set clean URLs and block indexing, and `.vercelignore` keeps this README off the site.
 
-## What is new in 4.10 (1 Dec 2026)
+## What is new in 4.11 (2 Dec 2026)
+
+4.11 is 4.10 with the detail behind each of the ten quick hits added to 06 Savings. No other exhibit, figure, headline or section changes, and no exhibit is renumbered.
+
+- **One exhibit for each action, by store or by vendor.** In 06 Savings, "Ten actions now", after the action table (Exhibit 6.43), Exhibits 6.44 to 6.56 show what each saving is made of:
+  - 6.44 crew hours by store (all 35 stores: the saving, crew hours above need, sales and hours change, and the late-night excess);
+  - 6.45 the wings offer by store (its share of sales and its dollars, weeks 34 to 46);
+  - 6.46 travel by how it was paid or claimed;
+  - 6.47 and 6.48 repairs over $1,000 by store and by vendor;
+  - 6.49 and 6.50 restaurant supplies by store against similar stores, and by vendor;
+  - 6.51 the outsourced accounting engagement;
+  - 6.52 and 6.53 subscriptions by vendor and by store;
+  - 6.54 TV and entertainment by vendor (DirecTV and EverPass);
+  - 6.55 overtime by store;
+  - 6.56 cash over and short by store.
+- **Click an action to see its detail.** Each action's name in the bar charts (6.42 and, on the Presentation, 1.05) and in the action tables (6.43 and 1.06) opens its exhibit. Each detail exhibit has a link back to the ten actions and one to the section it draws on.
+- **The Detail column of 6.43** now names the exhibit and, under it, the background section by the name the left menu uses (in 4.10 three of them did not match the menu).
+- Long store tables show the first twelve stores, with a button for the rest; clicking a column header sorts the table and shows every store. Print shows every row.
+- Built from 4.10 by `build411.py`; the detail tables by `detail411.py`, from the analysis tables of workstreams 1 to 5 and the late-night re-check. Every total ties to the saving it explains ($1.82M crew hours, $0.70M late night, $0.09M overtime).
+
+## What was new in 4.10 (1 Dec 2026)
 
 4.10 is 4.9 with two changes to the frame around the page and none to the page: no exhibit, figure, headline or section differs.
 
@@ -50,24 +70,25 @@ Not changed: the introductions under the section headlines (34 of 42 run longer 
 ## Password
 
 - Before anything loads, the site shows a CreditSwan page with a single password box (no username). Password: **OjosLocos2026**. A correct password sets a cookie for 7 days, so the reader is not asked again on that browser. It is enforced on Vercel's servers by `middleware.js`, on every request.
-- New in 4.10: the access cookie was renewed (prefix `ol410m`), so every reader is asked for the password once on this edition, including anyone who opened 4.4 to 4.9 in the last 7 days. The password itself is unchanged.
+- New in 4.11: the access cookie was renewed (prefix `ol411m`), so every reader is asked for the password once on this edition, including anyone who opened 4.4 to 4.10 in the last 7 days. The password itself is unchanged.
 - To change the password, edit `PASSWORD` in `middleware.js` and redeploy.
 - The lock works on the deployed site only. `index.html` opened straight from this folder or from the zip does not ask for a password, so share the link, not the file.
-- Checked with `analysis/v410-mgmt-edition-tag/scripts/test_gate.mjs` (20 checks).
+- Checked with `analysis/v411-mgmt-action-detail/scripts/test_gate.mjs` (21 checks).
 
 ## Deploy
 
 1. Open Terminal.
-2. `cd ~/Desktop/"OJOS LOCOS"/ojos-locos-sales-ebitda-plan-mgmt-v4.10`
+2. `cd ~/Desktop/"OJOS LOCOS"/ojos-locos-sales-ebitda-plan-mgmt-v4.11`
 3. `npx vercel --prod`
 4. At "Set up and deploy?" answer `y`. At "Link to existing project?" answer `y`, and give the name of the management project (it was set up as `ojos-locos-management`). Do not create a new project. Accept the defaults for the rest. Framework preset: Other.
-5. Open the Production link in a private window. The password page should appear. After the password, the page should open at the top: a one-line header with a square teal `MANAGEMENT EDITION` tag and ending in `V4.10`, and under it "Growing sales and profit at Ojos Locos."
+5. Open the Production link in a private window. The password page should appear. After the password, the page should open at the top: a one-line header with a square teal `MANAGEMENT EDITION` tag and ending in `V4.11`, and under it "Growing sales and profit at Ojos Locos." Then open 06 Savings, "Ten actions now", and click "Crew hours to sales, late night first" in the bar chart: it should open Exhibit 6.44, crew hours by store.
 
 ## Files
 
 - `index.html`: the packet.
 - `middleware.js`, `package.json`: the password page.
 - `vercel.json`, `robots.txt`, `.vercelignore`: site settings (unchanged from 4.6).
+- 4.11 was built from 4.10 by `Desktop/OJOS LOCOS/analysis/v411-mgmt-action-detail/scripts/build411.py` (detail tables by `detail411.py`; checks in `qa411_links.py`, `qa410.py`, `qa410_deck.py`, `qa410_menu.py` and `test_gate.mjs`).
 - 4.10 was built from 4.9 by `Desktop/OJOS LOCOS/analysis/v410-mgmt-edition-tag/scripts/build410.py` (checks in `qa410_header.py`, `qa410.py`, `qa410_deck.py`, `qa410_menu.py` and `test_gate.mjs`).
 - 4.9 was built from 4.8 by `Desktop/OJOS LOCOS/analysis/v49-mgmt-one-line-header/scripts/build49.py` (checks in `qa49_header.py`, `qa49.py`, `qa49_deck.py` and `test_gate.mjs`).
 - 4.8 was built from 4.7 by `Desktop/OJOS LOCOS/analysis/v48-mgmt-refresh/scripts/build48.py` (wording in `cfg48.py`; checks in `qa48.py`, `qa48_deck.py` and `test_gate.mjs`).
