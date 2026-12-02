@@ -1,10 +1,24 @@
-# Ojos Locos: growing sales and EBITDA (CreditSwan, presentation to management, edition 4.11)
+# Ojos Locos: growing sales and EBITDA (CreditSwan, presentation to management, edition 4.12)
 
-DRAFT, built on Ojos's system data to FY2026 period 11 (closed monthly pack) and the weekly sales reports to 22 Nov 2026. Prepared 1 Dec 2026; edition 4.11 on 2 Dec 2026. This is the edition for Ojos Locos's management team. The Comvest edition stays at 4.5 and is not changed by this build.
+DRAFT, built on Ojos's system data to FY2026 period 11 (closed monthly pack) and the weekly sales reports to 22 Nov 2026. Prepared 1 Dec 2026; edition 4.12 on 2 Dec 2026. This is the edition for Ojos Locos's management team. The Comvest edition stays at 4.5 and is not changed by this build.
 
 One file, `index.html`. Open it in a browser, or deploy the folder as a static site to the management Vercel project; it carries its own password page (below). `vercel.json` and `robots.txt` set clean URLs and block indexing, and `.vercelignore` keeps this README off the site.
 
-## What is new in 4.11 (2 Dec 2026)
+## What is new in 4.12 (2 Dec 2026)
+
+4.12 is 4.11 with a closer look at the BOGO wings offer in 05 Sales actions. No figure in any other exhibit changes, the savings totals are unchanged ($7.81M, and $3.75M of quick hits), and no exhibit is renumbered.
+
+- **A new section, "Wings offer"** (05 Sales actions, after "Events and offers"), with Exhibits 5.32 to 5.35:
+  - 5.32 the offer runs on Wednesdays, Thursdays and Saturdays (discounts and comps by day; 34 of 35 stores, and R365's wings promotion account posts on no other day);
+  - 5.33 what it gives away on each day: $1.06M, $0.61M and $0.71M a year at menu price, $2.38M in all, about $0.89M of food and packaging;
+  - 5.34 against Monday, Tuesday and Friday, sales on the offer days fell short of the gain the free food needs (Wednesday -4.7% against +4.4% needed);
+  - 5.35 the same per store and day, with the range the data allows: a small gain cannot be ruled out, and no large one shows.
+- **Five more exhibits in "More detail"** at the foot of the tab: 5.36 dayparts (about 40% at happy hour, little late at night), 5.37 each day's share of the week's checks and sales, 5.38 five ways of reading the result (Wednesday below zero in each), 5.39 and 5.40 Wednesday by store.
+- **Action 2 now reads** "End it on Wednesdays with the December menu, and test the other two days in some stores" (Exhibits 6.43 and 1.06); the wings rows of 5.02 and 5.22, the FAQ answer on the offer and the background links of 6.43 and 6.45 follow. The saving counted stays $0.46M a year at the base case.
+- New register row A-61 (how the offer days are read).
+- Built from 4.11 by `build412.py` from the analysis in `Desktop/OJOS LOCOS/analysis/v412-bogo-by-day` (`bogo412.py`, tables 01 to 08, `exhibits412.json`).
+
+## What was new in 4.11 (2 Dec 2026)
 
 4.11 is 4.10 with the detail behind each of the ten quick hits added to 06 Savings. No other exhibit, figure, headline or section changes, and no exhibit is renumbered.
 
@@ -70,24 +84,25 @@ Not changed: the introductions under the section headlines (34 of 42 run longer 
 ## Password
 
 - Before anything loads, the site shows a CreditSwan page with a single password box (no username). Password: **OjosLocos2026**. A correct password sets a cookie for 7 days, so the reader is not asked again on that browser. It is enforced on Vercel's servers by `middleware.js`, on every request.
-- New in 4.11: the access cookie was renewed (prefix `ol411m`), so every reader is asked for the password once on this edition, including anyone who opened 4.4 to 4.10 in the last 7 days. The password itself is unchanged.
+- New in 4.12: the access cookie was renewed (prefix `ol412m`), so every reader is asked for the password once on this edition, including anyone who opened 4.4 to 4.11 in the last 7 days. The password itself is unchanged.
 - To change the password, edit `PASSWORD` in `middleware.js` and redeploy.
 - The lock works on the deployed site only. `index.html` opened straight from this folder or from the zip does not ask for a password, so share the link, not the file.
-- Checked with `analysis/v411-mgmt-action-detail/scripts/test_gate.mjs` (21 checks).
+- Checked with `analysis/v412-bogo-by-day/scripts/test_gate412.mjs` (22 checks).
 
 ## Deploy
 
 1. Open Terminal.
-2. `cd ~/Desktop/"OJOS LOCOS"/ojos-locos-sales-ebitda-plan-mgmt-v4.11`
+2. `cd ~/Desktop/"OJOS LOCOS"/ojos-locos-sales-ebitda-plan-mgmt-v4.12`
 3. `npx vercel --prod`
 4. At "Set up and deploy?" answer `y`. At "Link to existing project?" answer `y`, and give the name of the management project (it was set up as `ojos-locos-management`). Do not create a new project. Accept the defaults for the rest. Framework preset: Other.
-5. Open the Production link in a private window. The password page should appear. After the password, the page should open at the top: a one-line header with a square teal `MANAGEMENT EDITION` tag and ending in `V4.11`, and under it "Growing sales and profit at Ojos Locos." Then open 06 Savings, "Ten actions now", and click "Crew hours to sales, late night first" in the bar chart: it should open Exhibit 6.44, crew hours by store.
+5. Open the Production link in a private window. The password page should appear. After the password, the page should open at the top: a one-line header with a square teal `MANAGEMENT EDITION` tag and ending in `V4.12`, and under it "Growing sales and profit at Ojos Locos." Then open 05 Sales actions and choose "Wings offer" in the menu: it should open "The wings offer shows no sales gain on its days." with Exhibit 5.32 under it.
 
 ## Files
 
 - `index.html`: the packet.
 - `middleware.js`, `package.json`: the password page.
 - `vercel.json`, `robots.txt`, `.vercelignore`: site settings (unchanged from 4.6).
+- 4.12 was built from 4.11 by `Desktop/OJOS LOCOS/analysis/v412-bogo-by-day/scripts/build412.py` (figures from `bogo412.py`; checks in `qa410.py`, `compare412.py` and `test_gate412.mjs`).
 - 4.11 was built from 4.10 by `Desktop/OJOS LOCOS/analysis/v411-mgmt-action-detail/scripts/build411.py` (detail tables by `detail411.py`; checks in `qa411_links.py`, `qa410.py`, `qa410_deck.py`, `qa410_menu.py` and `test_gate.mjs`).
 - 4.10 was built from 4.9 by `Desktop/OJOS LOCOS/analysis/v410-mgmt-edition-tag/scripts/build410.py` (checks in `qa410_header.py`, `qa410.py`, `qa410_deck.py`, `qa410_menu.py` and `test_gate.mjs`).
 - 4.9 was built from 4.8 by `Desktop/OJOS LOCOS/analysis/v49-mgmt-one-line-header/scripts/build49.py` (checks in `qa49_header.py`, `qa49.py`, `qa49_deck.py` and `test_gate.mjs`).

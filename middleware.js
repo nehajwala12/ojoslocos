@@ -1,4 +1,4 @@
-// Password gate for the management presentation, edition 4.11 (Vercel Routing Middleware).
+// Password gate for the management presentation, edition 4.12 (Vercel Routing Middleware).
 // Shows a password-only page; the right password sets a cookie and opens the packet.
 // No matcher: it runs on every request, so the page and every other file need the password.
 // To change the password, edit PASSWORD and redeploy.
@@ -6,7 +6,7 @@
 
 const PASSWORD = 'OjosLocos2026';
 const COOKIE = 'ol_mgmt_access';
-const TOKEN = 'ol411m-' + '9b02b69830f95cbb7685ec158edf7a97' + '-' + PASSWORD.length; // value stored in the cookie, never the password. New for edition 4.11, so cookies from earlier editions no longer open it
+const TOKEN = 'ol412m-' + 'e220b09caf53e66fe0778de465cbce7d' + '-' + PASSWORD.length; // value stored in the cookie, never the password. New for edition 4.12, so cookies from earlier editions no longer open it
 const MAX_AGE = 60 * 60 * 24 * 7; // stay signed in for 7 days
 const LOGIN_PATH = '/__access';
 
