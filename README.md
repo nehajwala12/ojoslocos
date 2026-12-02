@@ -1,10 +1,24 @@
-# Ojos Locos: growing sales and EBITDA (CreditSwan, presentation to management, edition 4.7)
+# Ojos Locos: growing sales and EBITDA (CreditSwan, presentation to management, edition 4.8)
 
 DRAFT, built on Ojos's system data to FY2026 period 11 (closed monthly pack) and the weekly sales reports to 22 Nov 2026. Prepared 1 Dec 2026. This is the edition for Ojos Locos's management team. The Comvest edition stays at 4.5 and is not changed by this build.
 
 One file, `index.html`. Open it in a browser, or deploy the folder as a static site to the management Vercel project; it carries its own password page (below). `vercel.json` and `robots.txt` set clean URLs and block indexing, and `.vercelignore` keeps this README off the site.
 
-## What is new in 4.7 (1 Dec 2026)
+## What is new in 4.8 (1 Dec 2026)
+
+4.8 is 4.7 with five changes to how it reads and none to what it says. No exhibit was added, removed or renumbered, and no figure changed.
+
+- **Tab 01 opens at the top.** In 4.7 the Presentation tab opened about 100px down the page on a laptop: the masthead was off screen and could not be scrolled back, and a clipped strip of the draft band showed along the top edge. The title slide now shares the first screen with the masthead and the band.
+- **Smaller menu.** The menu's type is about one size smaller (tab names 12.5px, section names 11.5px) on a rail 16px narrower, so the page is a little wider.
+- **Version number.** `V4.8` shows in small type at the top right of the masthead, after Theme. It is the only place a version shows.
+- **Shorter headlines.** Every tab and section headline is ten words or fewer with one number at most (the median was 12 words and is now 9; 49 of 77 ran over ten). 47 section headlines and 7 tab headlines were reworded, mostly by dropping the second clause, which the exhibit titles under it still carry. On the slides a headline now sits on one line. One exhibit title (5.04) was over fifteen words and was shortened.
+- **Shorter menu names.** Every name in the menu sits on one line: tab names are the short ones (What happened, Outside view, Stores and so on), and eight section names were shortened (for example "Who earns the profit" is "Profit by store").
+- Also: the ten-actions table and the slide padding were tightened so that every slide fits a 1440x900 screen and none runs more than 63px over on 1366x768; a 28px gap at the right of the masthead was closed.
+- The slides now run on the standard slide component of the CreditSwan brand skill (as saved on 1 Dec). The arrow keys, the counter, Present and Escape work as before.
+
+Not changed: the introductions under the section headlines (34 of 42 run longer than the brand skill's new 40-word limit), the exhibit titles apart from 5.04, the FAQ, the assumptions, and the password page.
+
+## What was new in 4.7 (1 Dec 2026)
 
 - **Tab 01 is a presentation.** Fifteen slides for a thirty-minute call, one headline and one chart each: where the business is, why it happened, what to do about it. Scroll, or use the arrow keys (right and left, or Page Down and Page Up). The control at the bottom right steps through the slides and has a Present button that hides the menu and goes full screen; Escape leaves it.
 - **Fewer sections, plainer words.** Tabs 02 to 09 keep their exhibits and exhibit numbers, but have about half as many sections. Each section is a headline, a short introduction and its exhibits. Secondary exhibits sit in a closing "More detail" section on each tab. Words such as lever, run-rate, workstream and flow-through are replaced with plain ones (saving, today's pace, piece of work, share of sales reaching profit).
@@ -19,22 +33,23 @@ One file, `index.html`. Open it in a browser, or deploy the folder as a static s
 ## Password
 
 - Before anything loads, the site shows a CreditSwan page with a single password box (no username). Password: **OjosLocos2026**. A correct password sets a cookie for 7 days, so the reader is not asked again on that browser. It is enforced on Vercel's servers by `middleware.js`, on every request.
-- New in 4.7: the access cookie was renewed (prefix `ol47m`), so every reader is asked for the password once on this edition, including anyone who opened 4.4 to 4.6 in the last 7 days. The password itself is unchanged.
+- New in 4.8: the access cookie was renewed (prefix `ol48m`), so every reader is asked for the password once on this edition, including anyone who opened 4.4 to 4.7 in the last 7 days. The password itself is unchanged.
 - To change the password, edit `PASSWORD` in `middleware.js` and redeploy.
 - The lock works on the deployed site only. `index.html` opened straight from this folder or from the zip does not ask for a password, so share the link, not the file.
-- Checked with `analysis/v47-mgmt-presentation/scripts/test_gate.mjs` (17 checks).
+- Checked with `analysis/v48-mgmt-refresh/scripts/test_gate.mjs` (18 checks).
 
 ## Deploy
 
 1. Open Terminal.
-2. `cd ~/Desktop/"OJOS LOCOS"/ojos-locos-sales-ebitda-plan-mgmt-v4.7`
+2. `cd ~/Desktop/"OJOS LOCOS"/ojos-locos-sales-ebitda-plan-mgmt-v4.8`
 3. `npx vercel --prod`
 4. Link to the existing management project when asked (do not create a new one), and accept the defaults for the rest. Framework preset: Other.
-5. Open the Production link in a private window. The password page should appear. After the password, the first screen should read "Growing sales and profit at Ojos Locos."
+5. Open the Production link in a private window. The password page should appear. After the password, the page should open at the top: the masthead with `V4.8` at its right, the draft band, and under them "Growing sales and profit at Ojos Locos."
 
 ## Files
 
 - `index.html`: the packet.
 - `middleware.js`, `package.json`: the password page.
 - `vercel.json`, `robots.txt`, `.vercelignore`: site settings (unchanged from 4.6).
+- 4.8 was built from 4.7 by `Desktop/OJOS LOCOS/analysis/v48-mgmt-refresh/scripts/build48.py` (wording in `cfg48.py`; checks in `qa48.py`, `qa48_deck.py` and `test_gate.mjs`).
 - Build and check scripts: `Desktop/OJOS LOCOS/analysis/v47-mgmt-presentation/scripts` (`build.py` and its configuration files, `qa47.py`, `test_gate.mjs`).
