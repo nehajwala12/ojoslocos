@@ -1,10 +1,18 @@
-# Ojos Locos: growing sales and EBITDA (CreditSwan, presentation to management, edition 4.9)
+# Ojos Locos: growing sales and EBITDA (CreditSwan, presentation to management, edition 4.10)
 
 DRAFT, built on Ojos's system data to FY2026 period 11 (closed monthly pack) and the weekly sales reports to 22 Nov 2026. Prepared 1 Dec 2026. This is the edition for Ojos Locos's management team. The Comvest edition stays at 4.5 and is not changed by this build.
 
 One file, `index.html`. Open it in a browser, or deploy the folder as a static site to the management Vercel project; it carries its own password page (below). `vercel.json` and `robots.txt` set clean URLs and block indexing, and `.vercelignore` keeps this README off the site.
 
-## What is new in 4.9 (1 Dec 2026)
+## What is new in 4.10 (1 Dec 2026)
+
+4.10 is 4.9 with two changes to the frame around the page and none to the page: no exhibit, figure, headline or section differs.
+
+- **The menu marks the slide you are on.** In 4.7 to 4.9, moving through the Presentation with the arrow keys or by scrolling, the left menu highlighted the slide before on some slides: 4 of 15 on a 1440x900 screen, 7 on 1512x982, 9 on 1728x1117. The slide counter and the slides themselves were right. The menu now follows every slide at each of those sizes.
+- **The edition marker is a square-cornered tag.** `Management edition` at the top right was a rounded badge with a dot; the CreditSwan brand has no pill shapes. It is now a small flat teal tag with a 2px corner, in the same place, drawn by the brand's standard packet block from one line in the page's head.
+- Both come from the CreditSwan brand skill's packet block v3.3 (saved 1 Dec), which this edition uses. The header is still one line, 44px tall, at every window width (checked again at 292 widths from 320px to 2560px).
+
+## What was new in 4.9 (1 Dec 2026)
 
 4.9 is 4.8 with a new header and nothing else changed: no exhibit, figure, headline or section differs.
 
@@ -42,24 +50,25 @@ Not changed: the introductions under the section headlines (34 of 42 run longer 
 ## Password
 
 - Before anything loads, the site shows a CreditSwan page with a single password box (no username). Password: **OjosLocos2026**. A correct password sets a cookie for 7 days, so the reader is not asked again on that browser. It is enforced on Vercel's servers by `middleware.js`, on every request.
-- New in 4.9: the access cookie was renewed (prefix `ol49m`), so every reader is asked for the password once on this edition, including anyone who opened 4.4 to 4.8 in the last 7 days. The password itself is unchanged.
+- New in 4.10: the access cookie was renewed (prefix `ol410m`), so every reader is asked for the password once on this edition, including anyone who opened 4.4 to 4.9 in the last 7 days. The password itself is unchanged.
 - To change the password, edit `PASSWORD` in `middleware.js` and redeploy.
 - The lock works on the deployed site only. `index.html` opened straight from this folder or from the zip does not ask for a password, so share the link, not the file.
-- Checked with `analysis/v49-mgmt-one-line-header/scripts/test_gate.mjs` (19 checks).
+- Checked with `analysis/v410-mgmt-edition-tag/scripts/test_gate.mjs` (20 checks).
 
 ## Deploy
 
 1. Open Terminal.
-2. `cd ~/Desktop/"OJOS LOCOS"/ojos-locos-sales-ebitda-plan-mgmt-v4.9`
+2. `cd ~/Desktop/"OJOS LOCOS"/ojos-locos-sales-ebitda-plan-mgmt-v4.10`
 3. `npx vercel --prod`
-4. Link to the existing management project when asked (do not create a new one), and accept the defaults for the rest. Framework preset: Other.
-5. Open the Production link in a private window. The password page should appear. After the password, the page should open at the top: a one-line header ending in `V4.9`, and under it "Growing sales and profit at Ojos Locos."
+4. At "Set up and deploy?" answer `y`. At "Link to existing project?" answer `y`, and give the name of the management project (it was set up as `ojos-locos-management`). Do not create a new project. Accept the defaults for the rest. Framework preset: Other.
+5. Open the Production link in a private window. The password page should appear. After the password, the page should open at the top: a one-line header with a square teal `MANAGEMENT EDITION` tag and ending in `V4.10`, and under it "Growing sales and profit at Ojos Locos."
 
 ## Files
 
 - `index.html`: the packet.
 - `middleware.js`, `package.json`: the password page.
 - `vercel.json`, `robots.txt`, `.vercelignore`: site settings (unchanged from 4.6).
+- 4.10 was built from 4.9 by `Desktop/OJOS LOCOS/analysis/v410-mgmt-edition-tag/scripts/build410.py` (checks in `qa410_header.py`, `qa410.py`, `qa410_deck.py`, `qa410_menu.py` and `test_gate.mjs`).
 - 4.9 was built from 4.8 by `Desktop/OJOS LOCOS/analysis/v49-mgmt-one-line-header/scripts/build49.py` (checks in `qa49_header.py`, `qa49.py`, `qa49_deck.py` and `test_gate.mjs`).
 - 4.8 was built from 4.7 by `Desktop/OJOS LOCOS/analysis/v48-mgmt-refresh/scripts/build48.py` (wording in `cfg48.py`; checks in `qa48.py`, `qa48_deck.py` and `test_gate.mjs`).
 - Build and check scripts: `Desktop/OJOS LOCOS/analysis/v47-mgmt-presentation/scripts` (`build.py` and its configuration files, `qa47.py`, `test_gate.mjs`).

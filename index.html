@@ -711,7 +711,7 @@ html[data-cs-surface="ink"] #about .ab-clock .bar.teal{color:#16211F}
 .cs-xkey b{flex:none;font-weight:500;color:var(--cs-text);font-variant-numeric:tabular-nums}
 </style>
 <style id="sv-style">.sv-chart{display:flex;flex-direction:column;gap:26px;margin-top:6px}.sv-ghead,.sv-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--cs-font-mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cs-label)}.sv-ghead{border-bottom:1px solid var(--cs-border-strong);padding-bottom:7px;margin-bottom:2px}.sv-total{border-top:1px solid var(--cs-border-strong);padding-top:10px}.sv-gsum{color:var(--cs-text);font-weight:500;letter-spacing:1px;text-align:right}.sv-row{display:grid;grid-template-columns:minmax(210px,34%) minmax(0,1fr) 150px;align-items:center;column-gap:18px;padding:8px 0;border-bottom:1px solid var(--cs-border)}.sv-lab{display:flex;flex-direction:column;gap:3px;text-align:right;min-width:0}.sv-name{font-family:var(--cs-font-body);font-size:15px;line-height:1.25;color:var(--cs-text)}.sv-tag{font-family:var(--cs-font-mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--cs-text-faint)}.sv-track{display:flex;align-items:center;gap:10px;min-width:0}.sv-bar{display:block;flex:none;height:18px;width:var(--w);min-width:2px;background:var(--cs-s2);border-radius:1px}.sv-bar.sv-hi{background:var(--cs-s1)}.sv-bar.sv-neg{background:var(--cs-neg)}.sv-val{font-family:var(--cs-font-mono);font-size:13.5px;font-weight:500;color:var(--cs-text);white-space:nowrap}.sv-rng{font-family:var(--cs-font-mono);font-size:11.5px;color:var(--cs-text-faint);text-align:right;white-space:nowrap}@media (max-width:700px){.sv-row{grid-template-columns:minmax(0,1fr) auto;row-gap:5px;column-gap:10px}.sv-lab{grid-column:1/-1;text-align:left;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:8px}.sv-name{font-size:14.5px}.sv-rng{font-size:10.5px}.sv-ghead,.sv-total{font-size:10px;letter-spacing:1px}}</style>
-<!-- CSN:BEGIN packet block v3.1 — the menu (contents rail), the logo link, the version stamp, assumptions placement and folding, the summary board, the slides and the simulator. Goes verbatim immediately before the closing head tag; no configuration. -->
+<!-- CSN:BEGIN packet block v3.3 — the menu (contents rail), the logo link, the version stamp, assumptions placement and folding, the summary board, the slides and the simulator. Goes verbatim immediately before the closing head tag; no configuration. -->
 <style id="csn-style">
 :root{--csn-w:232px;--csn-bar:48px;--csn-top:var(--csn-bar)}
 html.csn-docked{--csn-top:0px}
@@ -722,9 +722,7 @@ html{scroll-padding-top:calc(var(--csn-top) + 16px)}
 .cs-topbar #btn-contents{display:none}              /* the rail is the contents; its foot opens the full map */
 html.csn-docked body{padding-left:var(--csn-w)}
 html.csn-docked .cs-topbar .cs-brand{display:none}  /* the brand lives at the head of the rail */
-html.csn-docked .cs-topbar-row{grid-template-columns:1fr auto auto}
 html.csn-docked .cs-packet{border-left:0;padding-left:0}
-@media (max-width:1280px){html.csn-docked .cs-topbar-row{grid-template-columns:1fr auto}}
 
 /* the rail: docked beside the content on a wide screen, a drawer over it otherwise */
 .csn-rail{position:fixed;top:0;bottom:0;left:0;z-index:56;width:var(--csn-w);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);background:var(--cs-bg);border-top:4px solid var(--cs-gold);border-right:1px solid var(--cs-border);transform:translateX(-102%);visibility:hidden;transition:transform 280ms var(--cs-ease),visibility 0s linear 280ms}
@@ -849,8 +847,30 @@ h2[data-subtab="Supporting evidence"] ~ .cs-pane .cs-point b,h2[data-subtab="Sup
 }
 @media print{.cs-pane{break-inside:avoid}}
 /* Version stamp (section 1): <meta name="cs-version" content="4.7"> shows as V4.7, small, at the top right of the masthead. */
-.cs-topbar .cs-actions{justify-content:flex-end}
-.csn-ver{align-self:center;margin-left:4px;font-family:var(--cs-font-mono);font-size:9.5px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--cs-text-faint);white-space:nowrap}
+/* Masthead: one line, 44px tall, at every window width. A flex row that cannot wrap: a piece that is hidden, shown or added never changes the row count, and the packet name gives way first. */
+:root{--cs-topbar-h:44px}
+.cs-topbar .cs-topbar-row{display:flex;flex-wrap:nowrap;align-items:center;gap:16px;overflow:hidden;white-space:nowrap}
+.cs-topbar .cs-brand{flex:none}
+.cs-topbar .cs-brand svg{width:22px;height:22px}
+.cs-topbar .cs-wordmark{font-size:19px}
+.cs-topbar .cs-packet{flex:1 1 0;min-width:0;gap:10px;overflow:hidden}
+.cs-topbar .cs-packet .cs-label{flex:none;font-size:9.5px;letter-spacing:1.3px}
+.cs-topbar .cs-packet strong{min-width:0;font-size:13.5px}
+.cs-topbar .cs-stamps{flex:none;flex-direction:row;align-items:baseline;gap:0;margin-left:auto;font-size:9.5px;letter-spacing:1px;line-height:1}
+.cs-topbar .cs-stamps > span + span::before{content:"\00b7";margin:0 .7em}
+.cs-topbar .cs-actions{flex:none;gap:6px;align-items:center}
+.cs-topbar .cs-btn{padding:5px 9px;font-size:10px}
+@media (max-width:1499px){.cs-topbar .cs-stamps > span + span{display:none}}
+@media (max-width:1280px){.cs-topbar .cs-actions{margin-left:auto}}
+@media (max-width:1099px){.cs-topbar .cs-packet .cs-label{display:none}}
+.csn-ver{align-self:center;margin-left:2px;font-family:var(--cs-font-mono);font-size:9.5px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--cs-text-faint);white-space:nowrap}
+/* Edition tag (section 2c): <meta name="cs-edition" content="Management edition"> shows as a small square-cornered tag ahead of the masthead's buttons. Teal on the management edition, claret on any other. */
+.csn-ed{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:2px;background:#5C2B2E;color:#F4EFE6;font-family:var(--cs-font-mono);font-size:9px;font-weight:500;letter-spacing:1px;line-height:1;text-transform:uppercase;white-space:nowrap}
+.csn-ed--mgmt{background:#1C4A45}
+.csn-ed-s{display:none}
+@media (max-width:1359px){.csn-ed-f{display:none}.csn-ed-s{display:inline}}
+@media (max-width:520px){.csn-ed ~ #btn-theme{display:none}}   /* Theme stays at the foot of the menu */
+@media (max-width:349px){.csn-ed{display:none}}
 /* Assumptions blocks fold to their label line until the reader opens them (section 5). Print shows them in full. */
 .cs-fold > .cs-label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;cursor:pointer}
 .cs-fold > .cs-label::after{content:"Show";flex:none;font-size:10px;letter-spacing:1.4px;color:var(--cs-text-faint)}
@@ -882,7 +902,8 @@ html.cs-present .csn-rail,html.cs-present .csn-bar,html.cs-present .csn-scrim,ht
 html.cs-present body{padding-left:0 !important}
 html.cs-present{--csn-top:0px}
 @media (min-width:900px) and (min-height:620px){html.cs-deck-on{scroll-snap-type:y proximity;scroll-padding-top:var(--csn-top)}html.cs-deck-on .cs-slide{scroll-snap-align:start}
-  html.cs-deck-on .cs-deck > .cs-slide:first-child{scroll-snap-align:none;min-height:calc(100vh - var(--cs-deck-lead,65px))}}   /* the title slide shares the first screen with the masthead */
+  html.cs-deck-on .cs-deck > .cs-slide:first-child{scroll-snap-align:none;min-height:calc(100vh - var(--cs-deck-lead,49px))}}   /* the title slide shares the first screen with the masthead */
+@media (min-width:901px) and (max-height:820px){.cs-slide{padding:12px 0 18px}.cs-slide-top{margin-bottom:10px}.cs-slide > h2.cs-headline{margin-bottom:12px}.cs-slide .cs-table td{padding-top:6px;padding-bottom:6px}}   /* a short screen (a 768px-tall laptop): tighter slides, so more of them fit */
 @media (max-width:900px){.cs-slide{min-height:0;padding:22px 0 34px;justify-content:flex-start}.cs-deck-ctl [data-deck="present"]{display:none}}
 @media (max-width:520px){.cs-deck-ctl{display:none}}
 @media print{.cs-slide{min-height:0 !important;break-inside:avoid;break-after:page;border-bottom:0}.cs-deck-ctl{display:none !important}}
@@ -1098,7 +1119,7 @@ html.cs-present{--csn-top:0px}
       let i = -1;
       if (heads.length) {
         const line = (root.classList.contains('csn-docked') ? 0 : Math.max(0, bar.getBoundingClientRect().bottom)) + Math.max(96, innerHeight * .25);   // current once its heading is in the top quarter
-        i = 0; heads.forEach((h, k) => { if (h.getBoundingClientRect().top <= line) i = k; });
+        i = 0; heads.forEach((h, k) => { if ((h.closest('.cs-slide') || h).getBoundingClientRect().top <= line) i = k; });   // a slide counts from its own top, wherever it centres its headline
         if (innerHeight + scrollY >= root.scrollHeight - 2) i = heads.length - 1;
         if (held && held.y !== null && Math.abs(scrollY - held.y) > 4) held = null;
         if (held) { const k = heads.findIndex(h => h.id === held.id); if (k < 0) held = null; else i = k; }
@@ -1148,6 +1169,15 @@ html.cs-present{--csn-top:0px}
     const m = document.querySelector('meta[name="cs-version"]'), v = m ? m.content.trim().replace(/^v/i, '') : '', at = document.querySelector('.cs-topbar .cs-actions') || document.querySelector('.cs-topbar-row');
     if (!v || !at || at.querySelector('.csn-ver')) return;
     const s = document.createElement('span'); s.className = 'csn-ver'; s.textContent = 'v' + v; s.title = 'Version ' + v; at.append(s);
+  }
+  // The edition tag (section 2c): <meta name="cs-edition" content="Management edition"> shows as a square-cornered tag ahead of the buttons,
+  // in full on a wide screen and without the word "edition" on a narrower one.
+  function edition() {
+    const m = document.querySelector('meta[name="cs-edition"]'), t = m ? m.content.trim() : '', at = document.querySelector('.cs-topbar .cs-actions');
+    if (!t || !at || at.querySelector('.csn-ed')) return;
+    const s = document.createElement('span'), f = document.createElement('span'), k = document.createElement('span');
+    s.className = 'csn-ed' + (/^management\b/i.test(t) ? ' csn-ed--mgmt' : ''); s.title = t;
+    f.className = 'csn-ed-f'; f.textContent = t; k.className = 'csn-ed-s'; k.textContent = t.replace(/\s+edition$/i, ''); s.append(f, k); at.prepend(s);
   }
   // Assumptions blocks fold to their label line until the reader opens them. A block written with class is-open starts open;
   // blocks on the Assumptions tab itself are left as they are.
@@ -1209,13 +1239,13 @@ html.cs-present{--csn-top:0px}
     const strip = document.querySelector('.cs-tabstrip'); if (strip) new MutationObserver(() => setTimeout(tall, 350)).observe(strip, { attributes: true, attributeFilter: ['aria-selected'], subtree: true });
     setTimeout(tall, 350);
   }
-  const ready = () => { tidy(); build(); stamp(); fold(); deck(); watch(); };
+  const ready = () => { tidy(); build(); stamp(); edition(); fold(); deck(); watch(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
 })();
 </script>
 <!-- CSN:END -->
 <style id="ol-onepage-style">.ov-lines{list-style:none;padding:0;margin:10px 0 34px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}.ov-lines li{border-top:1px solid var(--cs-border);padding:13px 0 14px;font-size:14.5px;line-height:1.55;color:var(--cs-text-soft);break-inside:avoid}.ov-lines li b{display:block;font-family:var(--cs-font-mono);font-size:10.5px;font-weight:500;letter-spacing:1.4px;text-transform:uppercase;color:var(--cs-label);margin-bottom:5px}.ov-lines li a{white-space:nowrap}.ov-lines li a::after{content:" →"}.ov-lines-label{display:block;margin-top:8px}@media (max-width:760px){.ov-lines{grid-template-columns:minmax(0,1fr)}}</style>
-<style id="ol-edition-style">.cs-actions{align-items:center}.ol-edition{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;font-family:var(--cs-font-mono);font-size:10.5px;font-weight:500;letter-spacing:1.4px;text-transform:uppercase;white-space:nowrap;margin-right:6px}.ol-edition i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.85}.ol-edition--c{background:#5C2B2E;color:#F4EFE6}.ol-edition--m{background:#1C4A45;color:#F4EFE6}.ol-ed-short{display:none}@media (max-width:760px){.ol-ed-full{display:none}.ol-ed-short{display:inline}.ol-edition{height:28px;padding:0 10px;font-size:9.5px;letter-spacing:1px;margin-right:0}}@media print{.ol-edition{display:inline-flex!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}.cs-stamps span+span{display:none}@media (max-width:1500px){.cs-stamps{display:none}}</style>
+<style id="ol-edition-style">.cs-actions{align-items:center}.cs-stamps span+span{display:none}@media (max-width:1500px){.cs-stamps{display:none}}</style>
 <meta name="cs-build" content="v45-rebase v45-wording v45-p11 v45-restate v45-fix v45-mh">
 <style id="ol-v45-style">@media (max-width:420px){.cs-actions{gap:4px}.cs-actions .cs-btn{padding-left:9px;padding-right:9px}}</style>
 <meta name="cs-build" content="v45-p7p9">
@@ -1260,7 +1290,7 @@ html.cs-present .cs-main{max-width:1200px}
 @media print{.pz-go{display:none !important}}
 </style>
 <style id="ol-head-style">
-/* The header is one line, 44px tall, at every width: name, draft stamp, edition badge, buttons, version.
+/* The header is one line, 44px tall, at every width: name, draft stamp, edition tag (drawn by the block), buttons, version.
    The row is a flex row that cannot wrap, so hiding or showing a piece never adds a row. The name gives way first (ellipsis). */
 :root{--cs-topbar-h:44px}
 .cs-topbar .cs-topbar-row{display:flex;flex-wrap:nowrap;align-items:center;gap:16px;overflow:hidden;white-space:nowrap}
@@ -1274,21 +1304,20 @@ html.cs-present .cs-main{max-width:1200px}
 .cs-topbar .cs-stamps i{font-style:normal}
 .cs-topbar .cs-actions{flex:none;gap:6px;align-items:center}
 .cs-topbar .cs-btn{padding:5px 9px;font-size:10px}
-.cs-topbar .ol-edition{height:22px;padding:0 9px;gap:6px;margin-right:0;font-size:9px;letter-spacing:1px}
-.cs-topbar .ol-edition i{width:6px;height:6px}
 .cs-topbar .csn-ver{margin-left:2px}
 /* what gives way as the window narrows, in this order */
 @media (max-width:1639px){.cs-topbar .ol-s-data{display:none}}
-@media (max-width:1359px){.cs-topbar .ol-s-for{display:none}.cs-topbar .ol-ed-full{display:none}.cs-topbar .ol-ed-short{display:inline}}
+@media (max-width:1359px){.cs-topbar .ol-s-for{display:none}}
 @media (max-width:1099px){.cs-topbar .cs-packet .cs-label{display:none}}
 @media (max-width:760px){.cs-topbar .cs-topbar-row{gap:10px}.cs-topbar .ol-s-date{display:none}}
 @media (max-width:520px){.cs-topbar #btn-theme{display:none}}   /* Theme stays at the foot of the menu */
-@media (max-width:349px){.cs-topbar .ol-edition{display:none}}
 </style>
 <meta name="cs-build" content="v47-mgmt-presentation">
 <meta name="cs-build" content="v48-mgmt-refresh">
 <meta name="cs-build" content="v49-mgmt-one-line-header">
-<meta name="cs-version" content="4.9">
+<meta name="cs-build" content="v410-mgmt-edition-tag">
+<meta name="cs-version" content="4.10">
+<meta name="cs-edition" content="Management edition">
 </head>
 <body>
 
@@ -1309,7 +1338,6 @@ html.cs-present .cs-main{max-width:1200px}
       <span><b class="ol-d">Draft</b><i class="ol-s-data"> · Data to FY2026 P11 and sales to 22 Nov</i><i class="ol-s-for"> · Prepared for Comvest</i><i class="ol-s-date"> · 1 Dec 2026</i></span>
     </div>
     <div class="cs-actions">
-      <span class="ol-edition ol-edition--m" title="Management edition"><i aria-hidden="true"></i><span class="ol-ed-full">Management edition</span><span class="ol-ed-short">Management</span></span>
       <button class="cs-btn" id="btn-contents" aria-controls="contents" aria-expanded="false">Contents</button>
       <button class="cs-btn cs-btn--print" id="btn-print">Print</button>
       <button class="cs-btn" id="btn-theme" aria-label="Toggle light or dark">Theme</button>
