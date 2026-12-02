@@ -711,7 +711,7 @@ html[data-cs-surface="ink"] #about .ab-clock .bar.teal{color:#16211F}
 .cs-xkey b{flex:none;font-weight:500;color:var(--cs-text);font-variant-numeric:tabular-nums}
 </style>
 <style id="sv-style">.sv-chart{display:flex;flex-direction:column;gap:26px;margin-top:6px}.sv-ghead,.sv-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--cs-font-mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cs-label)}.sv-ghead{border-bottom:1px solid var(--cs-border-strong);padding-bottom:7px;margin-bottom:2px}.sv-total{border-top:1px solid var(--cs-border-strong);padding-top:10px}.sv-gsum{color:var(--cs-text);font-weight:500;letter-spacing:1px;text-align:right}.sv-row{display:grid;grid-template-columns:minmax(210px,34%) minmax(0,1fr) 150px;align-items:center;column-gap:18px;padding:8px 0;border-bottom:1px solid var(--cs-border)}.sv-lab{display:flex;flex-direction:column;gap:3px;text-align:right;min-width:0}.sv-name{font-family:var(--cs-font-body);font-size:15px;line-height:1.25;color:var(--cs-text)}.sv-tag{font-family:var(--cs-font-mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--cs-text-faint)}.sv-track{display:flex;align-items:center;gap:10px;min-width:0}.sv-bar{display:block;flex:none;height:18px;width:var(--w);min-width:2px;background:var(--cs-s2);border-radius:1px}.sv-bar.sv-hi{background:var(--cs-s1)}.sv-bar.sv-neg{background:var(--cs-neg)}.sv-val{font-family:var(--cs-font-mono);font-size:13.5px;font-weight:500;color:var(--cs-text);white-space:nowrap}.sv-rng{font-family:var(--cs-font-mono);font-size:11.5px;color:var(--cs-text-faint);text-align:right;white-space:nowrap}@media (max-width:700px){.sv-row{grid-template-columns:minmax(0,1fr) auto;row-gap:5px;column-gap:10px}.sv-lab{grid-column:1/-1;text-align:left;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:8px}.sv-name{font-size:14.5px}.sv-rng{font-size:10.5px}.sv-ghead,.sv-total{font-size:10px;letter-spacing:1px}}</style>
-<!-- CSN:BEGIN packet block v3 — the menu (contents rail), the logo link, the version stamp, assumptions placement and folding, the summary board, the slides and the simulator. Goes verbatim immediately before the closing head tag; no configuration. -->
+<!-- CSN:BEGIN packet block v3.1 — the menu (contents rail), the logo link, the version stamp, assumptions placement and folding, the summary board, the slides and the simulator. Goes verbatim immediately before the closing head tag; no configuration. -->
 <style id="csn-style">
 :root{--csn-w:232px;--csn-bar:48px;--csn-top:var(--csn-bar)}
 html.csn-docked{--csn-top:0px}
@@ -862,7 +862,7 @@ h2[data-subtab="Supporting evidence"] ~ .cs-pane .cs-point b,h2[data-subtab="Sup
 .cs-slide-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px}
 .cs-slide-top .cs-label{margin:0;white-space:normal}
 .cs-slide-no,.cs-deck-count{font-family:var(--cs-font-mono);font-size:11px;letter-spacing:1.4px;color:var(--cs-text-faint);white-space:nowrap;font-variant-numeric:tabular-nums}
-.cs-slide > h2.cs-headline{font-size:clamp(26px,2.8vw,40px);letter-spacing:-.7px;max-width:30ch;margin:0 0 18px}
+.cs-slide > h2.cs-headline{font-size:clamp(26px,2.8vw,40px);letter-spacing:-.7px;margin:0 0 18px}
 .cs-slide > h1.cs-headline{font-size:clamp(38px,4.6vw,64px);letter-spacing:-1.4px;max-width:18ch}
 .cs-slide > .cs-lede{font-size:19px;margin:18px 0 30px}
 .cs-slide .cs-exhibit{margin-bottom:0;padding-top:14px}
@@ -1223,9 +1223,6 @@ html.cs-present{--csn-top:0px}
 /* Presentation tab: this packet's own touches. The slide frame, the counter, the keys and the full-screen mode come from the packet block. */
 #overview .cs-slide > h2.cs-headline{max-width:none}   /* a headline of ten words sits on one line */
 @media (max-height:820px) and (min-width:900px){#overview .cs-slide{padding:12px 0 18px}#overview .cs-slide > h2.cs-headline{margin-bottom:12px}#overview #ex-ov-quick-table .cs-table td{padding-top:4px;padding-bottom:4px}}   /* a 768px-tall laptop screen */
-/* This packet shows no stamps in the masthead, so its row has one column fewer and the version sits at the right edge. */
-.cs-topbar .cs-topbar-row{grid-template-columns:auto 1fr auto}
-html.csn-docked .cs-topbar .cs-topbar-row{grid-template-columns:1fr auto}
 #overview .pz-kpi-long{font-size:clamp(19px,1.75vw,25px) !important;line-height:1.35}
 #overview #ex-ov-quick-table th:nth-child(4),#overview #ex-ov-quick-table td:nth-child(4),#overview #ex-ov-quick-table th:nth-child(7),#overview #ex-ov-quick-table td:nth-child(7){display:none}
 #overview #ex-ov-quick-table .cs-table{font-size:13px}
@@ -1262,9 +1259,36 @@ html.cs-present .cs-main{max-width:1200px}
 @media (max-width:520px){#overview .pz-kpis{grid-template-columns:minmax(0,1fr)}}
 @media print{.pz-go{display:none !important}}
 </style>
+<style id="ol-head-style">
+/* The header is one line, 44px tall, at every width: name, draft stamp, edition badge, buttons, version.
+   The row is a flex row that cannot wrap, so hiding or showing a piece never adds a row. The name gives way first (ellipsis). */
+:root{--cs-topbar-h:44px}
+.cs-topbar .cs-topbar-row{display:flex;flex-wrap:nowrap;align-items:center;gap:16px;overflow:hidden;white-space:nowrap}
+.cs-topbar .cs-brand{flex:none}
+.cs-topbar .cs-brand svg{width:22px;height:22px}
+.cs-topbar .cs-wordmark{font-size:19px}
+.cs-topbar .cs-packet{flex:1 1 0;min-width:0;gap:10px;overflow:hidden}
+.cs-topbar .cs-packet .cs-label{flex:none;font-size:9.5px;letter-spacing:1.3px}
+.cs-topbar .cs-packet strong{min-width:0;font-size:13.5px}
+.cs-topbar .cs-stamps{display:block;flex:none;margin-left:auto;font-size:9.5px;letter-spacing:1px;line-height:1}
+.cs-topbar .cs-stamps i{font-style:normal}
+.cs-topbar .cs-actions{flex:none;gap:6px;align-items:center}
+.cs-topbar .cs-btn{padding:5px 9px;font-size:10px}
+.cs-topbar .ol-edition{height:22px;padding:0 9px;gap:6px;margin-right:0;font-size:9px;letter-spacing:1px}
+.cs-topbar .ol-edition i{width:6px;height:6px}
+.cs-topbar .csn-ver{margin-left:2px}
+/* what gives way as the window narrows, in this order */
+@media (max-width:1639px){.cs-topbar .ol-s-data{display:none}}
+@media (max-width:1359px){.cs-topbar .ol-s-for{display:none}.cs-topbar .ol-ed-full{display:none}.cs-topbar .ol-ed-short{display:inline}}
+@media (max-width:1099px){.cs-topbar .cs-packet .cs-label{display:none}}
+@media (max-width:760px){.cs-topbar .cs-topbar-row{gap:10px}.cs-topbar .ol-s-date{display:none}}
+@media (max-width:520px){.cs-topbar #btn-theme{display:none}}   /* Theme stays at the foot of the menu */
+@media (max-width:349px){.cs-topbar .ol-edition{display:none}}
+</style>
 <meta name="cs-build" content="v47-mgmt-presentation">
 <meta name="cs-build" content="v48-mgmt-refresh">
-<meta name="cs-version" content="4.8">
+<meta name="cs-build" content="v49-mgmt-one-line-header">
+<meta name="cs-version" content="4.9">
 </head>
 <body>
 
@@ -1281,9 +1305,8 @@ html.cs-present .cs-main{max-width:1200px}
       <span class="cs-label">Presentation to management</span>
       <strong>Ojos Locos — growing sales and EBITDA</strong>
     </div>
-    <div class="cs-stamps">
-      <span>Presentation to <b>the Ojos Locos management team</b></span>
-      <span><b class="ol-d">Draft</b> · Prepared for Manulife | Comvest Credit Partners · 1 Dec 2026 · Confidential</span>
+    <div class="cs-stamps" role="note">
+      <span><b class="ol-d">Draft</b><i class="ol-s-data"> · Data to FY2026 P11 and sales to 22 Nov</i><i class="ol-s-for"> · Prepared for Comvest</i><i class="ol-s-date"> · 1 Dec 2026</i></span>
     </div>
     <div class="cs-actions">
       <span class="ol-edition ol-edition--m" title="Management edition"><i aria-hidden="true"></i><span class="ol-ed-full">Management edition</span><span class="ol-ed-short">Management</span></span>
@@ -1293,7 +1316,6 @@ html.cs-present .cs-main{max-width:1200px}
     </div>
   </div>
 </header>
-<div class="ol-draft" role="note" data-cs-chrome><b>PRESENTATION TO THE OJOS LOCOS MANAGEMENT TEAM · DRAFT</b><span>Built on Ojos system data to FY2026 P11 (closed) and weekly sales to 22 Nov · Prepared for Comvest · 1 Dec 2026</span></div>
 <nav class="cs-tabstrip" aria-label="Packet sections">
     <div class="cs-tabstrip-inner" role="tablist" id="tablist">
       <button class="cs-tab" role="tab" data-tab="overview" aria-controls="overview" title="Presentation"><i>01</i>Presentation</button>
